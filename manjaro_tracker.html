@@ -313,10 +313,42 @@
   let isLandscape = false;
 
   const phasePlan = [
-    { name: "Phase 1: 導入・適応期", start: "2026-10-09", end: "2026-10-31", startW: 70.0, endW: 67.5 },
-    { name: "Phase 2: 減量加速期", start: "2026-11-01", end: "2026-11-30", startW: 67.5, endW: 64.2 },
-    { name: "Phase 3: 目標接近期", start: "2026-12-01", end: "2026-12-31", startW: 64.2, endW: 61.0 },
-    { name: "Phase 4: 最終仕上げ期", start: "2027-01-01", end: "2027-02-03", startW: 61.0, endW: 58.0 }
+    {
+      name: "Phase 1: 導入・適応期", start: "2026-10-09", end: "2026-10-31", startW: 70.0, endW: 67.5,
+      rules: [
+        "水分1.5〜2.0L/日を厳守 (胆石予防)",
+        "平日昼のPFC冷凍管理食を完食",
+        "肩安静・下半身特化トレーニング",
+        "週末外食は揚げ物を完全排除"
+      ]
+    },
+    {
+      name: "Phase 2: 減量加速期", start: "2026-11-01", end: "2026-11-30", startW: 67.5, endW: 64.2,
+      rules: [
+        "水分1.5〜2.0L/日＋たんぱく質摂取を意識",
+        "平日昼のPFC冷凍管理食を基本に間食をコントロール",
+        "無理のない範囲でジム・Foot Fitを継続",
+        "外食時は脂質・揚げ物・糖質重盛りに注意"
+      ]
+    },
+    {
+      name: "Phase 3: 目標接近期", start: "2026-12-01", end: "2026-12-31", startW: 64.2, endW: 61.0,
+      rules: [
+        "水分1.5〜2.0L/日を継続し停滞期を焦らず経過観察",
+        "筋肉量維持を優先し極端な食事制限は避ける",
+        "有酸素・筋トレの頻度と強度を安定維持",
+        "イベント・外食の翌日は水分と食事量で調整"
+      ]
+    },
+    {
+      name: "Phase 4: 最終仕上げ期", start: "2027-01-01", end: "2027-02-03", startW: 61.0, endW: 58.0,
+      rules: [
+        "目標体重58.0kgに向けて日々の記録とリズムを維持",
+        "筋肉量を落とさず体脂肪率・体組成のバランスを確認",
+        "無理な減量ペースを避け体調・睡眠を最優先",
+        "維持期を見据えた現実的な食事習慣を定着"
+      ]
+    }
   ];
 
   function getPhaseForDate(dateStr) {
@@ -406,10 +438,14 @@
       phaseTargetEls[0].innerHTML = `現在 <span id="targetCurrentWeight">${appData.records[systemTodayStr].w.toFixed(1)}</span>kg ➔ 目標 ${currentPhase.endW.toFixed(1)}kg`;
     }
     
-    // 重点ルールのタイトル更新
+    // 重点ルールのタイトル・一覧更新
     let ruleTitleEls = document.querySelectorAll('.rule-title');
     if(ruleTitleEls.length > 0) {
       ruleTitleEls[0].innerText = `${currentPhase.name.split(':')[0]} 重点ルール`;
+    }
+    let ruleListEl = document.querySelector('.rule-list');
+    if(ruleListEl && Array.isArray(currentPhase.rules)) {
+      ruleListEl.innerHTML = currentPhase.rules.map(r => `<li>${r}</li>`).join('');
     }
     
     // 前日比計算
