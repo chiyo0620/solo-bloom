@@ -622,46 +622,68 @@
   // ---------------------------------------------------
   let chartInstance = null;
   function updateChart() {
-    let dates = Object.keys(appData.records).sort();
-    
-    // 縦画面なら直近14日、横画面なら全期間を表示
+    let rawDates = Object.keys(appData.records).sort();
+    if (rawDates.length === 0) return;
+
+    // 開始日と終了日を決定（縦画面は直近14日分、横画面は全期間）
+    let startDtStr, endDtStr;
+    let lastDateObj = new Date(rawDates[rawDates.length - 1] + 'T00:00:00');
+    endDtStr = rawDates[rawDates.length - 1];
+
     if (!isLandscape) {
-      dates = dates.slice(-14);
+      let startObj = new Date(lastDateObj);
+      startObj.setDate(startObj.getDate() - 13); // 終了日含め14日間
+      let firstRecordObj = new Date(rawDates[0] + 'T00:00:00');
+      if (startObj < firstRecordObj) startObj = firstRecordObj;
+      startDtStr = startObj.toISOString().split('T')[0];
+    } else {
+      startDtStr = rawDates[0];
     }
-    
+
+    // 開始日から終了日まで「1日刻み」でカレンダー配列を生成
+    let dates = [];
+    let currObj = new Date(startDtStr + 'T00:00:00');
+    let endObj = new Date(endDtStr + 'T00:00:00');
+    while (currObj <= endObj) {
+      dates.push(currObj.toISOString().split('T')[0]);
+      currObj.setDate(currObj.getDate() + 1);
+    }
+
     let labels = [];
     let weightData = [];
     let fatpData = [];
     let musData = [];
     let annotations = {};
-    
+
     // --- 動的な目標ライン計算 (全フェーズ対応) & セーフティバンド ---
     let targetData = [];
     let upperBandData = [];
     let lowerBandData = [];
-    
+
     dates.forEach((dt, i) => {
-      let r = appData.records[dt];
-      let mdDay = formatDateWithDay(dt); 
+      let r = appData.records[dt]; // 未記録日は undefined
+      let mdDay = formatDateWithDay(dt);
       labels.push(mdDay);
-      weightData.push(r.w);
-      fatpData.push(r.fatp || null);
-      musData.push(r.mus || null);
-      
+
+      // 実績値は記録がある日のみセット、未記録日は null
+      weightData.push(r && typeof r.w === 'number' && !isNaN(r.w) ? r.w : null);
+      fatpData.push(r && r.fatp ? r.fatp : null);
+      musData.push(r && r.mus ? r.mus : null);
+
       let expectedWeight = getTargetWeightForDate(dt);
       targetData.push(expectedWeight);
       upperBandData.push(expectedWeight + 0.5);
       lowerBandData.push(expectedWeight - 0.5);
-      
-      if (r.dose) {
+
+      if (r && r.dose) {
         annotations[`dose_${i}`] = {
-          type: 'line', xMin: mdDay, xMax: mdDay,
+          type: 'line', xMin: i, xMax: i,
           borderColor: 'rgba(0, 122, 255, 0.5)', borderWidth: 2, borderDash: [4, 4],
           label: { display: true, content: `💉${r.dose}`, position: 'start', backgroundColor: 'transparent', font: {size: 12} },
           z: 10
         };
       }
-      if (r.period) {
+      if (r && r.period) {
         annotations[`period_${i}`] = {
           type: 'box', xMin: i - 0.5, xMax: i + 0.5,
           backgroundColor: 'rgba(255, 45, 85, 0.2)', borderWidth: 0,
@@ -672,7 +694,7 @@
 
     const ctx = document.getElementById('weightChart').getContext('2d');
     if(chartInstance) chartInstance.destroy();
-    
+
     let minW = 67.0;
     let maxW = 71.0;
     let allValidWeights = [...weightData.filter(v => v !== null), ...targetData.filter(v => v !== null)];
@@ -699,13 +721,14 @@
           {
             label: '目標ライン', data: targetData,
             borderColor: '#ff9500', borderDash: [5, 5], borderWidth: 2,
-            fill: false, pointRadius: isLandscape ? 3 : 5, pointBackgroundColor: '#ff9500',
+            fill: false, pointRadius: isLandscape ? 2 : 4, pointBackgroundColor: '#ff9500',
             yAxisID: 'y'
           },
           {
             label: '体重 (kg)', data: weightData,
             borderColor: '#007aff', backgroundColor: 'rgba(0, 122, 255, 0.1)',
             fill: true, tension: 0.4, pointRadius: isLandscape ? 3 : 5, pointBackgroundColor: '#fff', pointBorderWidth: 2,
+            spanGaps: true,
             yAxisID: 'y'
           },
           {
@@ -750,7 +773,7 @@
     });
   }
 
-  // 画面の傾き検知 (MediaQueryList)
+// 画面の傾き検知 (MediaQueryList)
   const mql = window.matchMedia("(orientation: landscape)");
   function handleOrientationChange(e) {
     isLandscape = e.matches;
