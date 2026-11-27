@@ -312,14 +312,52 @@
   let editingDateStr = systemTodayStr; // 編集中の日付 (タイムトラベル用)
   let isLandscape = false;
 
+  const phasePlan = [
+    { name: "Phase 1: 導入・適応期", start: "2026-10-09", end: "2026-10-31", startW: 70.0, endW: 67.5 },
+    { name: "Phase 2: 減量加速期", start: "2026-11-01", end: "2026-11-30", startW: 67.5, endW: 64.2 },
+    { name: "Phase 3: 目標接近期", start: "2026-12-01", end: "2026-12-31", startW: 64.2, endW: 61.0 },
+    { name: "Phase 4: 最終仕上げ期", start: "2027-01-01", end: "2027-02-03", startW: 61.0, endW: 58.0 }
+  ];
+
+  function getPhaseForDate(dateStr) {
+    let d = new Date(dateStr + "T00:00:00");
+    for (let p of phasePlan) {
+      let s = new Date(p.start + "T00:00:00");
+      let e = new Date(p.end + "T23:59:59");
+      if (d >= s && d <= e) return p;
+    }
+    if (d < new Date(phasePlan[0].start + "T00:00:00")) return phasePlan[0];
+    return phasePlan[phasePlan.length - 1];
+  }
+
+  function getTargetWeightForDate(dateStr) {
+    let d = new Date(dateStr + "T00:00:00");
+    let phase = getPhaseForDate(dateStr);
+    let s = new Date(phase.start + "T00:00:00");
+    let e = new Date(phase.end + "T00:00:00");
+    
+    if (d <= s) return phase.startW;
+    if (d >= e) return phase.endW;
+    
+    let totalDays = (e - s) / (1000 * 60 * 60 * 24);
+    let elapsedDays = (d - s) / (1000 * 60 * 60 * 24);
+    let dailyDrop = (phase.startW - phase.endW) / totalDays;
+    
+    return phase.startW - (dailyDrop * elapsedDays);
+  }
+
   let appData = {
     records: {} 
   };
 
   function loadData() {
-    const saved = localStorage.getItem('manjaro_data');
-    if (saved) {
-      appData = JSON.parse(saved);
+    try {
+      const saved = localStorage.getItem('manjaro_data');
+      if (saved) {
+        appData = JSON.parse(saved);
+      }
+    } catch(e) {
+      console.warn("ローカル環境のためデータ保存が制限されています");
     }
     if (!appData.records[systemTodayStr]) {
       let lastW = 70.0;
@@ -331,9 +369,11 @@
   }
 
   function saveData() {
-    localStorage.setItem('manjaro_data', JSON.stringify(appData));
+    try {
+      localStorage.setItem('manjaro_data', JSON.stringify(appData));
+    } catch(e) {}
     updateChart();
-      }
+  }
 
   // ---------------------------------------------------
   // UI 更新処理
@@ -356,8 +396,21 @@
     const d = appData.records[editingDateStr] || { w: 0, gym: false, med: false, footfit: false, period: false, dose: null };
     document.getElementById('currentWeight').innerText = d.w.toFixed(1);
     
-    // 今日の体重をターゲットに反映
-    document.getElementById('targetCurrentWeight').innerText = appData.records[systemTodayStr].w.toFixed(1);
+    // フェーズ情報の動的更新
+    let currentPhase = getPhaseForDate(editingDateStr);
+    let phaseNameEls = document.querySelectorAll('.phase-name');
+    if(phaseNameEls.length > 0) phaseNameEls[0].innerText = currentPhase.name;
+    
+    let phaseTargetEls = document.querySelectorAll('.phase-target');
+    if(phaseTargetEls.length > 0) {
+      phaseTargetEls[0].innerHTML = `現在 <span id="targetCurrentWeight">${appData.records[systemTodayStr].w.toFixed(1)}</span>kg ➔ 目標 ${currentPhase.endW.toFixed(1)}kg`;
+    }
+    
+    // 重点ルールのタイトル更新
+    let ruleTitleEls = document.querySelectorAll('.rule-title');
+    if(ruleTitleEls.length > 0) {
+      ruleTitleEls[0].innerText = `${currentPhase.name.split(':')[0]} 重点ルール`;
+    }
     
     // 前日比計算
     let prevWeight = d.w;
@@ -582,11 +635,10 @@
     let musData = [];
     let annotations = {};
     
-    // --- 簡易的な目標ライン計算 (Phase 1: 10/9〜10/31 で 70.0kg -> 67.5kg) ---
+    // --- 動的な目標ライン計算 (全フェーズ対応) & セーフティバンド ---
     let targetData = [];
-    const startDate = new Date('2026-10-09T00:00:00');
-    const startWeight = 70.0;
-    const targetDailyDrop = 2.5 / 23; // 23日間で2.5kg減
+    let upperBandData = [];
+    let lowerBandData = [];
     
     dates.forEach((dt, i) => {
       let r = appData.records[dt];
@@ -596,12 +648,10 @@
       fatpData.push(r.fatp || null);
       musData.push(r.mus || null);
       
-      // 目標ラインの計算 (日付の差分を正確に計算)
-      let currentDate = new Date(dt + 'T00:00:00');
-      let diffDays = (currentDate - startDate) / (1000 * 60 * 60 * 24);
-      // Phase1開始前の日付は70.0kg固定、それ以降は日割りで減少
-      let expectedWeight = diffDays < 0 ? startWeight : (startWeight - (targetDailyDrop * diffDays));
+      let expectedWeight = getTargetWeightForDate(dt);
       targetData.push(expectedWeight);
+      upperBandData.push(expectedWeight + 0.5);
+      lowerBandData.push(expectedWeight - 0.5);
       
       if (r.dose) {
         annotations[`dose_${i}`] = {
@@ -623,11 +673,35 @@
     const ctx = document.getElementById('weightChart').getContext('2d');
     if(chartInstance) chartInstance.destroy();
     
+    let minW = 67.0;
+    let maxW = 71.0;
+    let allValidWeights = [...weightData.filter(v => v !== null), ...targetData.filter(v => v !== null)];
+    if (allValidWeights.length > 0) {
+      minW = Math.floor(Math.min(67.0, Math.min(...allValidWeights) - 1));
+      maxW = Math.ceil(Math.max(71.0, Math.max(...allValidWeights) + 1));
+    }
+
     chartInstance = new Chart(ctx, {
       type: 'line',
       data: {
         labels: labels,
         datasets: [
+          {
+            label: '上限', data: upperBandData,
+            borderColor: 'transparent', backgroundColor: 'rgba(52, 199, 89, 0.1)',
+            fill: '+1', pointRadius: 0, yAxisID: 'y'
+          },
+          {
+            label: '下限', data: lowerBandData,
+            borderColor: 'transparent', backgroundColor: 'transparent',
+            fill: false, pointRadius: 0, yAxisID: 'y'
+          },
+          {
+            label: '目標ライン', data: targetData,
+            borderColor: '#ff9500', borderDash: [5, 5], borderWidth: 2,
+            fill: false, pointRadius: isLandscape ? 3 : 5, pointBackgroundColor: '#ff9500',
+            yAxisID: 'y'
+          },
           {
             label: '体重 (kg)', data: weightData,
             borderColor: '#007aff', backgroundColor: 'rgba(0, 122, 255, 0.1)',
@@ -645,23 +719,18 @@
             borderColor: '#ff2d55', backgroundColor: '#ff2d55',
             fill: false, tension: 0.4, pointRadius: isLandscape ? 3 : 5,
             yAxisID: 'y2', spanGaps: true
-          },
-          {
-            label: '目標ライン', data: targetData,
-            borderColor: '#ffcc00', borderDash: [5, 5], borderWidth: 2,
-            fill: false, pointRadius: isLandscape ? 3 : 5, pointBackgroundColor: '#ffcc00',
-            yAxisID: 'y'
           }
         ]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: true, position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: {size: 11, weight: 'bold'} } }, annotation: { annotations: annotations } },
+        plugins: { legend: { display: true, position: 'top', labels: { filter: function(item, chart) { return !item.text.includes('上限') && !item.text.includes('下限'); }, usePointStyle: true, boxWidth: 8, font: {size: 11, weight: 'bold'} } }, annotation: { annotations: annotations } },
         scales: {
           y: { 
             type: 'linear', display: true, position: 'left',
             grid: { color: '#f2f2f7' }, border: { display: false },
-            suggestedMin: 67.0, suggestedMax: 71.0,
+            suggestedMin: minW,
+            suggestedMax: maxW,
             title: { display: true, text: '体重', color: '#007aff', font: {size: 10} }
           },
           y1: {
