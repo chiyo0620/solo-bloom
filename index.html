@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Solo Bloom - ゆとり費アプリ</title>
+  <title>Solo Bloom 2027 - ゆとり費アプリ</title>
   
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.png">
@@ -12,7 +12,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -72,16 +71,16 @@
     <header class="pt-10 pb-3 px-6 bg-ivory z-10 border-b border-gray-200 shrink-0">
       <div class="flex items-center justify-center">
         <div>
-          <h1 class="text-2xl font-serif text-aqua tracking-widest text-center">Solo Bloom</h1>
+          <h1 class="text-2xl font-serif text-aqua tracking-widest text-center">Solo Bloom <span class="text-base font-sans font-normal tracking-normal opacity-80">2027</span></h1>
           <p class="text-[10px] text-center text-gray-400 tracking-wider mt-0.5">人生の豊かさをストックする</p>
         </div>
       </div>
       <div class="mt-3 flex items-center justify-between text-[11px] px-3 py-1.5 bg-white/70 border border-aquaLight/40 rounded-full text-gray-600">
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-aqua"></span>
-          <span>ゆとり枠：<strong id="badge-monthly-budget" class="text-aqua font-bold">¥130,000</strong> / 月</span>
+          <span>2027年 ゆとり枠：<strong id="badge-monthly-budget" class="text-aqua font-bold">¥130,000</strong> / 月</span>
         </span>
-        <button onclick="openSettingsModal()" class="text-gray-400 hover:text-aqua transition-colors ml-2" title="年間ゆとり費の設定">
+        <button onclick="openSettingsModal()" class="text-gray-400 hover:text-aqua transition-colors ml-2" title="年間ゆとり費とデータ設定">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -97,12 +96,12 @@
       <div id="tab-plan" class="tab-content block p-6">
         <div class="mb-8">
           <div class="flex justify-between items-end mb-2">
-            <h2 class="font-bold text-lg">12連アクア・シリンダー</h2>
+            <h2 class="font-bold text-lg">2027年 12連シリンダー</h2>
             <span id="annual-harmony-status" class="text-[10px] font-bold"></span>
           </div>
-          <p class="text-[10px] text-gray-500 mb-3 leading-tight">カードの左側を指で押さえて、上のシリンダーへ引っ張って（ドラッグ）水を満たしましょう。過去の月はフタがされています。</p>
-          <div class="overflow-x-auto hide-scrollbar -mx-6 px-6 pb-2 relative z-0">
-            <div class="flex items-end h-36 bg-white p-3 rounded-xl shadow-inner relative min-w-[640px]" id="cylinder-container"></div>
+          <p class="text-[10px] text-gray-500 mb-3 leading-tight">カードの左側を指で押さえて、上のシリンダーへ引っ張って（ドラッグ）水を満たしましょう。</p>
+          <div class="pb-1 relative z-0">
+            <div class="flex items-end h-36 bg-white px-1.5 py-3 rounded-xl shadow-inner relative w-full" id="cylinder-container"></div>
           </div>
         </div>
 
@@ -139,7 +138,7 @@
       <!-- ② Spend タブ -->
       <div id="tab-spend" class="tab-content hidden p-6">
         <div class="text-center mb-8">
-          <h2 class="font-bold text-lg mb-2" id="spend-month-title">今月の使い切りメーター</h2>
+          <h2 class="font-bold text-lg mb-2" id="spend-month-title">2027年1月の使い切りメーター</h2>
           <p class="text-[10px] text-gray-500 mb-5">罪悪感ゼロで自分のために注ぎ込み、メーターを満たしましょう。</p>
           
           <div class="relative w-48 h-48 mx-auto rounded-full bg-gray-100 shadow-inner">
@@ -202,13 +201,6 @@
               </select>
             </div>
 
-            <div>
-              <label class="block w-full bg-gray-50 border border-gray-200 border-dashed rounded-lg px-3 py-3 text-sm cursor-pointer active:bg-aqua/5 transition-colors flex items-center justify-center text-gray-500">
-                <span id="file-name-display" class="truncate font-bold">📷 写真を添付する (自動で軽量化されます)</span>
-                <input type="file" id="expense-image" accept="image/jpeg, image/png, image/webp, image/heic, image/*" class="hidden" onchange="document.getElementById('file-name-display').textContent = this.files[0] ? this.files[0].name : '📷 写真を添付する (自動で軽量化されます)'">
-              </label>
-            </div>
-
             <button type="button" onclick="saveExpense()" class="w-full bg-aqua text-white mt-1 py-3 rounded-lg text-sm font-bold shadow active:bg-aquaLight transition-colors flex items-center justify-center gap-2" id="save-expense-btn">
               <span>豊かな余韻（Stock）へ送る</span>
             </button>
@@ -225,7 +217,7 @@
             <p class="text-4xl font-serif mt-1 tracking-tight"><span id="stock-total-stars">0</span> <span class="text-sm font-normal tracking-normal opacity-80">Stars ★</span></p>
           </div>
           <div class="text-right z-10 relative">
-            <p class="text-xs opacity-80" id="stock-year-label">2026年 累計</p>
+            <p class="text-xs opacity-80" id="stock-year-label">2027年 累計</p>
           </div>
         </div>
 
@@ -250,16 +242,17 @@
       </button>
     </nav>
 
-    <!-- 各種モーダル -->
+    <!-- モーダル（設定とバックアップ） -->
     <div id="settings-modal" class="hidden absolute inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-6">
       <div class="bg-ivory w-full max-w-sm rounded-2xl p-6 shadow-2xl border border-gray-200">
         <div class="flex justify-between items-center mb-4">
-          <h3 class="font-bold text-base text-gray-800">年間のゆとり費設定</h3>
+          <h3 class="font-bold text-base text-gray-800">2027年 アプリ設定とデータ</h3>
           <button type="button" onclick="closeSettingsModal()" class="text-gray-400 active:text-gray-600 text-lg font-bold">✕</button>
         </div>
+        
         <div class="space-y-4">
           <div>
-            <label class="block text-[11px] font-bold text-gray-600 mb-1">年間予算（円）</label>
+            <label class="block text-[11px] font-bold text-gray-600 mb-1">2027年 年間予算（円）</label>
             <div class="relative">
               <span class="absolute left-3 top-2.5 text-gray-400 text-sm">¥</span>
               <input type="number" id="modal-annual-budget" class="w-full bg-white border border-gray-300 rounded-lg pl-7 pr-3 py-2 text-base font-bold text-aqua focus:outline-none focus:border-aqua" step="10000">
@@ -270,10 +263,28 @@
             <span id="modal-monthly-preview" class="text-base font-bold text-gray-700">¥130,000</span>
           </div>
         </div>
-        <div class="mt-6 flex gap-2">
+
+        <div class="mt-4 flex gap-2">
           <button type="button" onclick="closeSettingsModal()" class="w-1/2 py-2 text-xs font-bold text-gray-500 bg-gray-100 rounded-lg active:bg-gray-200">キャンセル</button>
-          <button type="button" onclick="saveAnnualBudget()" class="w-1/2 py-2 text-xs font-bold text-white bg-aqua rounded-lg active:bg-aquaLight shadow">保存する</button>
+          <button type="button" onclick="saveAnnualBudget()" class="w-1/2 py-2 text-xs font-bold text-white bg-aqua rounded-lg active:bg-aquaLight shadow">予算を保存</button>
         </div>
+
+        <!-- バックアップ機能エリア -->
+        <div class="mt-6">
+          <hr class="my-4 border-gray-200">
+          <h4 class="font-bold text-[11px] text-gray-600 mb-2">バックアップと復元</h4>
+          <div class="flex gap-2">
+            <button type="button" onclick="exportData()" class="w-1/2 py-2 text-[10px] font-bold text-gray-600 bg-gray-100 rounded-lg active:bg-gray-200 border border-gray-200 transition-colors">
+              💾 バックアップ保存
+            </button>
+            <label class="w-1/2 py-2 text-[10px] font-bold text-gray-600 bg-gray-100 rounded-lg active:bg-gray-200 border border-gray-200 flex items-center justify-center cursor-pointer transition-colors">
+              📂 データを復元
+              <input type="file" accept=".json" class="hidden" onchange="importData(event)">
+            </label>
+          </div>
+          <p class="text-[9px] text-gray-400 mt-2 leading-tight">データはお使いのブラウザにのみ保存されます。月に1回程度バックアップファイルを保存しておくことをおすすめします。</p>
+        </div>
+
       </div>
     </div>
 
@@ -281,7 +292,7 @@
     <div id="wish-modal" class="hidden absolute inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-6">
       <div class="bg-ivory w-full max-w-sm rounded-2xl p-6 shadow-2xl border border-gray-200">
         <div class="flex justify-between items-center mb-4">
-          <h3 class="font-bold text-base text-gray-800">新しいウィッシュを企てる</h3>
+          <h3 class="font-bold text-base text-gray-800">2027年のウィッシュを企てる</h3>
           <button type="button" onclick="closeWishModal()" class="text-gray-400 active:text-gray-600 text-lg font-bold">✕</button>
         </div>
         <div class="space-y-4">
@@ -324,52 +335,105 @@
 
   <script>
     // ==========================================
-    // 🔑 1. Supabase の接続設定
+    // 状態管理（2027年計画用）
     // ==========================================
-    const SUPABASE_URL = 'https://qdibmtxpgsxmktsynjcc.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFkaWJtdHhwZ3N4bWt0c3luamNjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIxNDg2ODMsImV4cCI6MjEwNzcyNDY4M30.-n-hO2KwV20kkcfe46TyoyNdUaGat7GKHe1pINKVV3E';
-
-    let supabaseClient = null;
-    try {
-      if (SUPABASE_URL && SUPABASE_KEY && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-      }
-    } catch (e) {
-      console.warn('Supabase初期化エラー:', e);
-    }
-
-    // --- 状態管理 ---
-    const currentDate = new Date();
-    const currentYear = currentDate.getFullYear();
-    const currentMonth = currentDate.getMonth() + 1; 
+    const TARGET_YEAR = 2027;
+    const now = new Date();
+    // 2027年より前の場合は1月からすべて選択可能にし、2027年に入ったら当月基準でロックする
+    const currentMonth = (now.getFullYear() === TARGET_YEAR)
+      ? (now.getMonth() + 1)
+      : (now.getFullYear() < TARGET_YEAR ? 1 : 13);
 
     let currentAnnualBudget = 1560000; 
     let expenses = []; 
+    let wishes = [];
+    
     let currentCategoryFilter = 'All';
     let showUnassignedOnly = false;
     let currentSortOrder = 'newest';
     let executingWishId = null; 
-    let wishes = [];
+
+    const STORAGE_KEYS = {
+      budget: 'solo_bloom_2027_budget',
+      wishes: 'solo_bloom_2027_wishes',
+      expenses: 'solo_bloom_2027_expenses'
+    };
 
     // ==========================================
-    // ☁️ 2. Supabase 連携
+    // ローカル保存（localStorage）連携
     // ==========================================
-    async function loadDataFromSupabase() {
-      if (!supabaseClient) return;
+    function loadDataFromLocal() {
       try {
-        const [budgetRes, wishesRes, expensesRes] = await Promise.all([
-          supabaseClient.from('app_settings').select('value').eq('key', 'annual_budget').maybeSingle(),
-          supabaseClient.from('wishes').select('*').order('id', { ascending: false }),
-          supabaseClient.from('expenses').select('*').order('date', { ascending: false })
-        ]);
-        if (budgetRes?.data?.value) currentAnnualBudget = parseInt(budgetRes.data.value);
-        if (wishesRes?.data && wishesRes.data.length > 0) wishes = wishesRes.data;
-        if (expensesRes?.data) expenses = expensesRes.data;
-        updateUI();
-      } catch (err) {}
+        const storedBudget = localStorage.getItem(STORAGE_KEYS.budget);
+        const storedWishes = localStorage.getItem(STORAGE_KEYS.wishes);
+        const storedExpenses = localStorage.getItem(STORAGE_KEYS.expenses);
+        
+        if (storedBudget) currentAnnualBudget = JSON.parse(storedBudget);
+        if (storedWishes) wishes = JSON.parse(storedWishes);
+        if (storedExpenses) expenses = JSON.parse(storedExpenses);
+      } catch (err) {
+        console.error('データの読み込みに失敗しました', err);
+      }
+      updateUI();
     }
 
-    async function saveWish() {
+    function saveDataToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.budget, JSON.stringify(currentAnnualBudget));
+        localStorage.setItem(STORAGE_KEYS.wishes, JSON.stringify(wishes));
+        localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses));
+      } catch (e) {
+        console.error('データの保存に失敗しました', e);
+        alert('ブラウザへのデータ保存に失敗しました。ストレージの空き容量やプライベートブラウズ設定をご確認ください。');
+      }
+    }
+
+    // ==========================================
+    // バックアップと復元
+    // ==========================================
+    function exportData() {
+      const data = { year: TARGET_YEAR, budget: currentAnnualBudget, wishes: wishes, expenses: expenses };
+      const jsonStr = JSON.stringify(data, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `solobloom_${TARGET_YEAR}_backup_${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.budget) currentAnnualBudget = data.budget;
+          if (data.wishes) wishes = data.wishes;
+          if (data.expenses) {
+            expenses = data.expenses.map(({ image_url, ...rest }) => rest);
+          }
+          
+          saveDataToLocal();
+          updateUI();
+          alert('2027年用のデータを無事に復元しました。');
+          closeSettingsModal();
+        } catch (err) {
+          alert('ファイルの読み込みに失敗しました。正しいバックアップファイルを選択してください。');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ==========================================
+    // アクション
+    // ==========================================
+    function saveWish() {
       const title = document.getElementById('wish-title').value.trim();
       const cost = parseInt(document.getElementById('wish-cost').value) || 0;
       const month = document.getElementById('wish-month').value;
@@ -377,38 +441,28 @@
 
       if (!title || cost <= 0) return alert('タイトルと費用（1円以上）を入力してください。');
 
-      const tempId = Date.now();
-      const newWish = { id: tempId, title, cost, month, icon };
+      const newWish = { id: Date.now(), title, cost, month, icon };
       wishes.unshift(newWish);
       closeWishModal();
+      
+      saveDataToLocal();
       updateUI();
-
-      if (supabaseClient) {
-        try {
-          const { data, error } = await supabaseClient.from('wishes').insert([{ title, cost, month, icon }]).select();
-          if (!error && data && data[0]) newWish.id = data[0].id;
-        } catch (e) {}
-      }
     }
 
-    async function updateWishMonth(id, newMonth) {
+    function updateWishMonth(id, newMonth) {
       const wish = wishes.find(w => w.id === id);
       if (wish) {
         wish.month = newMonth;
+        saveDataToLocal();
         updateUI();
-        if (supabaseClient) {
-          try { await supabaseClient.from('wishes').update({ month: newMonth }).eq('id', id); } catch (e) {}
-        }
       }
     }
 
-    async function deleteWish(id) {
+    function deleteWish(id) {
       if (confirm('このウィッシュを取り消しますか？\n(Stockには送られず削除されます)')) {
         wishes = wishes.filter(w => w.id !== id);
+        saveDataToLocal();
         updateUI();
-        if (supabaseClient) {
-          try { await supabaseClient.from('wishes').delete().eq('id', id); } catch (e) {}
-        }
       }
     }
 
@@ -416,13 +470,9 @@
       const wish = wishes.find(w => w.id === id);
       if (wish) {
         wish.month = 'spending'; 
+        saveDataToLocal();
         switchTab('spend'); 
-        setTimeout(() => {
-          updateUI();
-        }, 50);
-        if (supabaseClient) {
-          supabaseClient.from('wishes').update({ month: 'spending' }).eq('id', id).then();
-        }
+        setTimeout(() => { updateUI(); }, 50);
       }
     }
 
@@ -447,158 +497,60 @@
       document.getElementById('expense-cost').value = '';
     }
 
-    function compressImage(file, maxWidth, maxHeight, quality) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = (event) => {
-          const img = new Image();
-          img.src = event.target.result;
-          img.onload = () => {
-            let width = img.width;
-            let height = img.height;
-
-            if (width > height) {
-              if (width > maxWidth) {
-                height = Math.round(height *= maxWidth / width);
-                width = maxWidth;
-              }
-            } else {
-              if (height > maxHeight) {
-                width = Math.round(width *= maxHeight / height);
-                height = maxHeight;
-              }
-            }
-
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-
-            canvas.toBlob((blob) => {
-              if (blob) {
-                resolve(blob);
-              } else {
-                reject(new Error('画像の圧縮に失敗しました'));
-              }
-            }, 'image/jpeg', quality);
-          };
-          img.onerror = () => reject(new Error('画像の読み込みに失敗しました'));
-        };
-        reader.onerror = () => reject(new Error('ファイルの読み込みに失敗しました'));
-      });
-    }
-
-    async function saveExpense() {
+    function saveExpense() {
       const icon = document.getElementById('expense-icon').value;
       const title = document.getElementById('expense-title').value.trim();
       const cost = parseInt(document.getElementById('expense-cost').value) || 0;
       const stars = parseInt(document.getElementById('expense-stars').value) || 5;
-      const imageFile = document.getElementById('expense-image').files[0];
-      const btn = document.getElementById('save-expense-btn');
 
       if (!title || cost <= 0) return alert('体験メモと金額を正しく入力してください。');
 
-      const originalBtnText = btn.innerHTML;
-      btn.innerHTML = '圧縮中...';
-      btn.disabled = true;
+      // 2027年計画の記録日付として保存（2027年以前なら2027年1月として扱う）
+      const recordDate = (now.getFullYear() === TARGET_YEAR)
+        ? now.toISOString()
+        : new Date(TARGET_YEAR, currentMonth - 1, 1).toISOString();
 
-      let imageUrl = null;
-      
-      if (supabaseClient && imageFile) {
-        try {
-          const fileExt = imageFile.name.split('.').pop().toLowerCase();
-          const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
-          const contentType = imageFile.type || (fileExt === 'png' ? 'image/png' : 'image/jpeg');
-
-          const compressedBlob = await compressImage(imageFile, 1200, 1200, 0.7);
-          btn.innerHTML = '送信中...'; 
-          
-          const { data: uploadData, error: uploadError } = await supabaseClient.storage
-            .from('solo-bloom-images')
-            .upload(fileName, compressedBlob, {
-              contentType: 'image/jpeg',
-              upsert: false
-            });
-
-          if (!uploadError) {
-            const { data: publicUrlData } = supabaseClient.storage.from('solo-bloom-images').getPublicUrl(fileName);
-            imageUrl = publicUrlData.publicUrl;
-          } else {
-            alert('画像のアップロードに失敗しました。\n詳細: ' + uploadError.message);
-            btn.innerHTML = originalBtnText;
-            btn.disabled = false;
-            return;
-          }
-        } catch (e) {
-          alert('画像の処理中にエラーが発生しました。\n詳細: ' + e.message);
-          btn.innerHTML = originalBtnText;
-          btn.disabled = false;
-          return;
-        }
-      }
-
-      const newExpense = { id: Date.now(), icon, title, cost, stars, image_url: imageUrl, date: new Date().toISOString() };
+      const newExpense = { id: Date.now(), icon, title, cost, stars, date: recordDate };
       expenses.unshift(newExpense);
       
       if (executingWishId) {
         wishes = wishes.filter(w => w.id !== executingWishId);
-        if (supabaseClient) {
-          try { await supabaseClient.from('wishes').delete().eq('id', executingWishId); } catch (e) {}
-        }
         cancelEditSpending();
       } else {
         document.getElementById('expense-title').value = '';
         document.getElementById('expense-cost').value = '';
       }
 
-      document.getElementById('expense-image').value = '';
-      document.getElementById('file-name-display').textContent = '📷 写真を添付する (自動で軽量化されます)';
-      btn.innerHTML = originalBtnText;
-      btn.disabled = false;
+      saveDataToLocal();
       
       switchTab('stock');
-      setTimeout(() => {
-        updateUI();
-      }, 50);
-
-      if (supabaseClient) {
-        try {
-          const { data, error } = await supabaseClient.from('expenses').insert([{ icon, title, cost, stars, date: newExpense.date, image_url: imageUrl }]).select();
-          if (!error && data && data[0]) newExpense.id = data[0].id;
-        } catch (e) {}
-      }
+      setTimeout(() => { updateUI(); }, 50);
     }
 
-    async function deleteExpense(id) {
+    function deleteExpense(id) {
       if (confirm('この記録を削除しますか？')) {
         expenses = expenses.filter(e => e.id !== id);
+        saveDataToLocal();
         updateUI();
-        if (supabaseClient) {
-          try { await supabaseClient.from('expenses').delete().eq('id', id); } catch (e) {}
-        }
       }
     }
 
-    async function saveAnnualBudget() {
+    function saveAnnualBudget() {
       const val = parseInt(document.getElementById('modal-annual-budget').value) || 0;
       if (val > 0) {
         currentAnnualBudget = val;
+        saveDataToLocal();
         updateUI();
         closeSettingsModal();
-        if (supabaseClient) {
-          try { await supabaseClient.from('app_settings').upsert({ key: 'annual_budget', value: JSON.stringify(currentAnnualBudget) }); } catch (e) {}
-        }
       }
     }
 
     // ==========================================
-    // 🎨 3. UIレンダリング & 連通管ロジック
+    // UIレンダリング & 連通管ロジック
     // ==========================================
     function updateUI() {
       document.getElementById('badge-monthly-budget').textContent = `¥${Math.floor(currentAnnualBudget / 12).toLocaleString()}`;
-      document.getElementById('stock-year-label').textContent = `${currentYear}年 累計`;
+      document.getElementById('stock-year-label').textContent = `${TARGET_YEAR}年 累計`;
       renderWishes();
       renderCylinders();
       renderSpendTab();
@@ -629,7 +581,6 @@
       for (let i = 1; i <= 12; i++) {
         let monthCost = wishes.filter(w => parseInt(w.month) === i).reduce((sum, w) => sum + w.cost, 0);
         
-        // ★ 修正：Stock（豊かな余韻）に送られた体験の金額もシリンダーの水として加算する
         const spentCost = expenses.filter(exp => new Date(exp.date).getMonth() + 1 === i).reduce((sum, exp) => sum + exp.cost, 0);
         monthCost += spentCost;
 
@@ -699,46 +650,47 @@
 
         if (isPast) {
           cylindersHTML += `
-            <div class="flex flex-col items-center z-10 w-full px-1 locked-cylinder">
-              <div class="relative w-6 h-20 bg-gray-200/50 rounded-t-sm rounded-b-xl overflow-hidden shadow-inner border border-gray-200 pointer-events-none opacity-60">
+            <div class="flex flex-col items-center z-10 flex-1 min-w-0 px-0.5 locked-cylinder">
+              <div class="relative w-3.5 h-20 bg-gray-200/50 rounded-t-sm rounded-b-lg overflow-hidden shadow-inner border border-gray-200 pointer-events-none opacity-60">
                 <div class="absolute top-0 w-full h-1 bg-gray-300"></div>
               </div>
-              <span class="text-[9px] mt-1 font-bold text-gray-300 pointer-events-none">終了</span>
+              <span class="text-[8px] mt-1 font-bold text-gray-300 pointer-events-none leading-none">済</span>
+              <span class="text-[7px] mt-0.5 leading-none invisible">-</span>
             </div>
           `;
         } else {
           const waterPercent = Math.min(100, (finalWater[i] / monthlyBudget) * 100);
           const directCost = directCosts[i];
-          let costLabel = '';
+          let costLabel = `<span class="text-[7px] mt-0.5 leading-none invisible">-</span>`;
           if (directCost > 0) {
             const overStyle = directCost > monthlyBudget ? 'text-red-400 font-extrabold' : 'text-gray-500 font-bold';
-            costLabel = `<span class="text-[8px] mt-0.5 ${overStyle}">¥${(directCost/10000).toFixed(1)}万</span>`;
+            costLabel = `<span class="text-[7px] mt-0.5 leading-none tracking-tighter ${overStyle}">${(directCost/10000).toFixed(1)}万</span>`;
           }
           
           cylindersHTML += `
-            <div class="flex flex-col items-center z-10 w-full px-1 cylinder-dropzone rounded-lg transition-all" data-month="${monthNum}">
-              <div class="relative w-6 h-20 bg-gray-100 rounded-t-sm rounded-b-xl overflow-hidden shadow-inner border border-gray-200 pointer-events-none">
-                <div class="water-fill absolute bottom-0 w-full rounded-b-xl pointer-events-none" style="height: ${waterPercent}%;"></div>
+            <div class="flex flex-col items-center z-10 flex-1 min-w-0 px-0.5 py-0.5 cylinder-dropzone rounded-md transition-all" data-month="${monthNum}">
+              <div class="relative w-3.5 h-20 bg-gray-100 rounded-t-sm rounded-b-lg overflow-hidden shadow-inner border border-gray-200 pointer-events-none">
+                <div class="water-fill absolute bottom-0 w-full rounded-b-lg pointer-events-none" style="height: ${waterPercent}%;"></div>
               </div>
-              <span class="text-[9px] mt-1 font-bold text-gray-400 pointer-events-none">${monthNum}月</span>
+              <span class="text-[8px] mt-1 font-bold text-gray-500 pointer-events-none leading-none">${monthNum}月</span>
               ${costLabel}
             </div>
           `;
         }
       }
       
-      cylinderContainer.innerHTML = '<div class="absolute bottom-6 left-4 right-4 h-2 bg-aquaLight/40 rounded-full pointer-events-none"></div>' + 
-                                    '<div class="flex justify-between w-full z-10 px-1">' + cylindersHTML + '</div>';
+      cylinderContainer.innerHTML = '<div class="absolute bottom-7 left-2.5 right-2.5 h-1.5 bg-aquaLight/40 rounded-full pointer-events-none"></div>' + 
+                                    '<div class="flex justify-between w-full z-10">' + cylindersHTML + '</div>';
 
       const harmonyStatus = document.getElementById('annual-harmony-status');
-      const activeMonthsCount = 12 - currentMonth + 1;
+      const activeMonthsCount = Math.max(0, 12 - currentMonth + 1);
       const activeBudget = monthlyBudget * activeMonthsCount;
       const remaining = activeBudget - activeAnnualCost;
 
       if (remaining >= 0) {
-        harmonyStatus.innerHTML = `年内の調和: <span class="text-aqua">安定 (残 ¥${remaining.toLocaleString()})</span>`;
+        harmonyStatus.innerHTML = `2027年調和: <span class="text-aqua">安定 (残 ¥${remaining.toLocaleString()})</span>`;
       } else {
-        harmonyStatus.innerHTML = `年内の調和: <span class="text-red-400">枠越え (¥${Math.abs(remaining).toLocaleString()} オーバー)</span>`;
+        harmonyStatus.innerHTML = `2027年調和: <span class="text-red-400">枠越え (¥${Math.abs(remaining).toLocaleString()} オーバー)</span>`;
       }
     }
 
@@ -809,10 +761,11 @@
 
     function renderSpendTab() {
       const monthlyBudget = currentAnnualBudget / 12;
-      const currentMonthExpenses = expenses.filter(exp => new Date(exp.date).getMonth() + 1 === currentMonth);
+      const targetMonth = currentMonth <= 12 ? currentMonth : 12;
+      const currentMonthExpenses = expenses.filter(exp => new Date(exp.date).getMonth() + 1 === targetMonth);
       const totalSpent = currentMonthExpenses.reduce((sum, exp) => sum + exp.cost, 0);
       
-      document.getElementById('spend-month-title').textContent = `${currentMonth}月の使い切りメーター`;
+      document.getElementById('spend-month-title').textContent = `${TARGET_YEAR}年${targetMonth}月の使い切りメーター`;
       document.getElementById('spend-amount').textContent = `¥${totalSpent.toLocaleString()}`;
       
       const percent = Math.min(100, (totalSpent / monthlyBudget) * 100);
@@ -851,17 +804,17 @@
         spendingSection.style.display = 'none';
       }
 
-      generateProposal();
+      generateProposal(targetMonth);
     }
 
-    function generateProposal() {
+    function generateProposal(targetMonth) {
       const proposalEl = document.getElementById('spend-proposal');
-      const candidates = wishes.filter(w => w.month !== 'spending' && (!w.month || parseInt(w.month) === currentMonth));
+      const candidates = wishes.filter(w => w.month !== 'spending' && (!w.month || parseInt(w.month) === targetMonth));
       if (candidates.length > 0) {
         const wish = candidates[Math.floor(Math.random() * candidates.length)];
-        proposalEl.innerHTML = `今週末、空き時間がありますね。<br>ウィッシュリストの<strong class="text-aqua">「${wish.icon} ${wish.title}」</strong>を実行して、日常をリフレッシュしませんか？`;
+        proposalEl.innerHTML = `${TARGET_YEAR}年${targetMonth}月の計画候補です。<br>ウィッシュリストの<strong class="text-aqua">「${wish.icon} ${wish.title}」</strong>を実行して、日常をリフレッシュしませんか？`;
       } else {
-        proposalEl.innerHTML = `今月予定しているウィッシュは見当たりません。<br>Planタブから新しい企てを追加してみましょう！`;
+        proposalEl.innerHTML = `${TARGET_YEAR}年${targetMonth}月に予定しているウィッシュは見当たりません。<br>Planタブから新しい企てを追加してみましょう！`;
       }
     }
 
@@ -873,32 +826,24 @@
       gallery.innerHTML = '';
 
       if (expenses.length === 0) {
-        gallery.innerHTML = '<div class="col-span-2 text-center py-10 px-4 text-xs text-gray-400 border-2 border-dashed border-gray-200 rounded-lg">まだ記憶のストックがありません。<br>Spendタブから体験を記録して、人生の豊かさを積み上げましょう。</div>';
+        gallery.innerHTML = '<div class="col-span-2 text-center py-10 px-4 text-xs text-gray-400 border-2 border-dashed border-gray-200 rounded-lg">まだ2027年の記憶のストックがありません。<br>Spendタブから体験を記録して、人生の豊かさを積み上げましょう。</div>';
         return;
       }
 
       expenses.forEach(exp => {
         const dateObj = new Date(exp.date);
-        const dateStr = `${dateObj.getFullYear()}.${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
+        const dateStr = `${TARGET_YEAR}.${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
         const starStr = '★'.repeat(exp.stars) + '☆'.repeat(5 - exp.stars);
-        
-        const bgStyle = exp.image_url ? `background-image: url('${exp.image_url}'); background-size: cover; background-position: center;` : '';
-        const overlay = exp.image_url ? '<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-0"></div>' : '';
-        const textColor = exp.image_url ? 'text-white' : 'text-gray-800';
-        const dateColor = exp.image_url ? 'text-gray-200' : 'text-gray-400';
-        const iconDisplay = exp.image_url ? '' : `<div class="h-16 bg-aqua/5 rounded-md mb-2 flex items-center justify-center text-3xl border border-aqua/10">${exp.icon}</div>`;
-        const titleIcon = exp.image_url ? `${exp.icon} ` : '';
 
         const cardHTML = `
-          <div class="bg-white rounded-lg p-3 shadow-sm border border-gray-100 relative group overflow-hidden flex flex-col justify-end aspect-square" style="${bgStyle}">
-            ${overlay}
-            ${iconDisplay}
+          <div class="bg-white rounded-lg p-3 shadow-sm border border-gray-100 relative group overflow-hidden flex flex-col justify-end aspect-square">
+            <div class="h-16 bg-aqua/5 rounded-md mb-2 flex items-center justify-center text-3xl border border-aqua/10">${exp.icon}</div>
             <button onclick="deleteExpense(${exp.id})" class="absolute top-2 right-2 text-gray-400 hover:text-red-400 bg-white/80 rounded-full w-6 h-6 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity z-20" title="削除">✕</button>
             <div class="z-10 relative mt-auto">
-              <p class="text-xs font-bold ${textColor} truncate drop-shadow-md" title="${exp.title}">${titleIcon}${exp.title}</p>
+              <p class="text-xs font-bold text-gray-800 truncate" title="${exp.title}">${exp.title}</p>
               <div class="flex justify-between items-center mt-1">
-                <span class="text-[10px] ${dateColor} font-bold drop-shadow-md">${dateStr}</span>
-                <span class="text-[10px] text-yellow-400 tracking-widest drop-shadow-md">${starStr}</span>
+                <span class="text-[10px] text-gray-400 font-bold">${dateStr}</span>
+                <span class="text-[10px] text-yellow-400 tracking-widest">${starStr}</span>
               </div>
             </div>
           </div>
@@ -942,7 +887,7 @@
     }
 
     // ==========================================
-    // ✋ 4. ドラッグ＆ドロップ実装
+    // ドラッグ＆ドロップ実装
     // ==========================================
     let draggedWishId = null;
     let ghostEl = null;
@@ -1004,8 +949,8 @@
       ghostEl.style.top = e.clientY - ghostEl.offsetHeight / 2 + 'px';
     }
 
-    updateUI();
-    loadDataFromSupabase();
+    // 初期ロード（localStorageから）
+    loadDataFromLocal();
   </script>
 </body>
 </html>
